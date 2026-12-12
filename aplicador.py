@@ -4,7 +4,6 @@ Interface gráfica autônoma para aplicar a tradução diretamente na imagem ISO
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import shutil
@@ -33,6 +32,9 @@ except ImportError:
     from artonelico_tool.patcher import build_iso
 
 
+from artonelico_tool import VERSION
+
+
 def get_base_dir() -> Path:
     if getattr(sys, "frozen", False):
         return Path(sys.executable).resolve().parent
@@ -48,6 +50,8 @@ def find_default_project() -> Path | None:
         CURRENT_DIR / "ArTonelico_PTBR_adaptado_108_20260926.atproj",
         CURRENT_DIR / "release" / "ArTonelico_PTBR_adaptado_108_20260926.atproj",
     ]
+    if getattr(sys, "frozen", False):
+        candidates.insert(0, CURRENT_DIR / "release" / "ArTonelico_PTBR_adaptado_108_20260926.atproj")
     for c in candidates:
         if c.is_file() and c.stat().st_size > 1000000:
             return c
@@ -78,7 +82,7 @@ def find_default_iso() -> Path | None:
 class ApplicatorApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Ar tonelico (Undub) — Aplicador PT-BR v0.9.0-beta")
+        self.title(f"Ar tonelico (Undub) — Aplicador PT-BR {VERSION}")
         self.geometry("680x480")
         self.minsize(620, 440)
         self.resizable(True, True)
@@ -108,7 +112,7 @@ class ApplicatorApp(tk.Tk):
 
         subtitle_label = ttk.Label(
             header_frame,
-            text="Aplicador da Tradução para Português do Brasil (v0.9.0-beta)",
+            text=f"Aplicador da Tradução para Português do Brasil ({VERSION})",
             font=("Segoe UI", 10),
             foreground="#475569",
         )
@@ -116,7 +120,7 @@ class ApplicatorApp(tk.Tk):
 
         info_box = ttk.Label(
             header_frame,
-            text="• 32.641 diálogos e menus traduzidos e curados pela Tríade (JP/EN/PT-BR)\n"
+            text="• 32.641 textos aplicados em diálogos, menus e itens\n"
                  "• Acentuação gráfica nativa na VRAM (TM2) • Text Arena expandida (Beta — foco nos textos)",
             font=("Segoe UI", 9, "italic"),
             foreground="#0f766e",
@@ -189,7 +193,7 @@ class ApplicatorApp(tk.Tk):
         default_iso = find_default_iso()
         if default_iso:
             self.iso_var.set(str(default_iso))
-            dest = default_iso.parent / "ArTonelico_PTBR_v0.9.0-beta.iso"
+            dest = default_iso.parent / f"ArTonelico_PTBR_{VERSION}.iso"
             self.dest_var.set(str(dest))
             self.status_var.set("ISO original localizada automaticamente. Pronto para aplicar!")
 
@@ -201,7 +205,7 @@ class ApplicatorApp(tk.Tk):
         if f:
             self.iso_var.set(f)
             p = Path(f)
-            dest = p.parent / "ArTonelico_PTBR_v0.9.0-beta.iso"
+            dest = p.parent / f"ArTonelico_PTBR_{VERSION}.iso"
             self.dest_var.set(str(dest))
             self.status_var.set("ISO original selecionada. Clique em 'Aplicar Tradução'.")
 
@@ -209,7 +213,7 @@ class ApplicatorApp(tk.Tk):
         f = filedialog.asksaveasfilename(
             title="Escolha o local e nome para salvar a ISO traduzida",
             defaultextension=".iso",
-            initialfile="ArTonelico_PTBR_v0.9.0-beta.iso",
+            initialfile=f"ArTonelico_PTBR_{VERSION}.iso",
             filetypes=[("Imagem ISO", "*.iso"), ("Todos os Arquivos", "*.*")],
         )
         if f:
@@ -232,6 +236,10 @@ class ApplicatorApp(tk.Tk):
 
         if source.resolve() == target.resolve():
             messagebox.showerror("Aviso", "O arquivo de destino não pode ser o mesmo da ISO original.\nEscolha outro nome ou pasta para não sobrescrever o jogo original.")
+            return
+
+        if target.exists():
+            messagebox.showerror("Destino em uso", "Escolha um novo nome para preservar o arquivo existente.")
             return
 
         # Localiza o banco
@@ -275,8 +283,7 @@ class ApplicatorApp(tk.Tk):
                 meta = {k: json.loads(v) for k, v in db.execute("SELECT key, value FROM meta")}
                 expected_size = meta.get("iso_size")
                 if expected_size and source.stat().st_size != expected_size:
-                    # Avisa mas não impede se o usuário quiser
-                    pass
+                    raise ValueError("Tamanho incompatível. Use a ISO Undub original de 3.110.580.224 bytes.")
 
                 # Atualiza iso_path no banco temporário
                 db.execute("UPDATE meta SET value=? WHERE key=?", (json.dumps(str(source.resolve())), "iso_path"))
@@ -307,7 +314,7 @@ class ApplicatorApp(tk.Tk):
 
         except Exception as e:
             self._update_status(0, "Ocorreu um erro durante a aplicação.")
-            self.after(0, lambda: self._on_error(str(e)))
+            self.after(0, lambda error=str(e): self._on_error(error))
         finally:
             if temp_dir and os.path.exists(temp_dir):
                 shutil.rmtree(temp_dir, ignore_errors=True)
@@ -326,7 +333,7 @@ class ApplicatorApp(tk.Tk):
         fallbacks = result.get("capacity_fallback_count", 0)
 
         msg = (
-            f"A tradução (v0.9.0-beta) foi aplicada com sucesso na ISO!\n\n"
+            f"A tradução ({VERSION}) foi aplicada com sucesso na ISO!\n\n"
             f"• Linhas verificadas: {lines:,}\n"
             f"• Fallbacks de tamanho: {fallbacks}\n"
             f"• Arquivo gerado:\n{target.resolve()}\n\n"

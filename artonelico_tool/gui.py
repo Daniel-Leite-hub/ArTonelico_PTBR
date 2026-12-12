@@ -6,6 +6,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+from . import VERSION
 from .patcher import build_iso
 from .project import (
     backup_project, connect, create_from_iso, encoded_size, ensure_source_identity, mark_reviewed,
@@ -19,7 +20,7 @@ from .translator import TranslationConfig, run_queue
 class MainWindow(tk.Tk):
     def __init__(self, initial_project: Path | None = None):
         super().__init__()
-        self.title("Ar tonelico PT-BR Studio")
+        self.title(f"Ar tonelico PT-BR Studio {VERSION}")
         self.geometry("1500x850")
         self.minsize(1050, 650)
         self.project_path: Path | None = None
@@ -296,7 +297,7 @@ class MainWindow(tk.Tk):
         self.db = connect(path)
         ensure_source_identity(self.db)
         self.glossary_path = str(ensure_default_glossary(path))
-        self.title(f"Ar tonelico PT-BR Studio — {path.name}")
+        self.title(f"Ar tonelico PT-BR Studio {VERSION} — {path.name}")
         self.refresh()
 
     def refresh(self):

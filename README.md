@@ -1,27 +1,29 @@
 # Ar tonelico: Melody of Elemia — Localization Engineering Framework
 
-[![Release](https://img.shields.io/badge/Release-v0.9.0--beta-yellow.svg)](RELEASE.md)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Release](https://img.shields.io/badge/Release-v0.9.1--beta-yellow.svg)](RELEASE.md)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Database](https://img.shields.io/badge/Database-SQLite3-lightgrey.svg)](https://www.sqlite.org/)
 [![Architecture](https://img.shields.io/badge/Architecture-MIPS%20R5900%20%2F%20PS2%20EE-orange.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-PlayStation%202-003791.svg)]()
 [![AI Pipeline](https://img.shields.io/badge/AI%20Pipeline-Multi--Agent%20LLM%20Curation-purple.svg)]()
 [![Build](https://img.shields.io/badge/Build-Zero%20Capacity%20Fallbacks-brightgreen.svg)]()
 
-Um framework robusto de engenharia reversa, pipeline de dados, automação de compilação binária e curadoria orientada por Inteligência Artificial (LLMs), desenvolvido para localizar o clássico do PlayStation 2 ***Ar tonelico: Melody of Elemia (Undub)*** para o Português do Brasil (PT-BR).
+**[Baixar a tradução v0.9.1-beta](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/releases/tag/v0.9.1-beta)** · [Guia para celular e computador](RELEASE.md)
 
-O projeto soluciona restrições arquiteturais críticas de consoles legados dos anos 2000 — incluindo limitações rígidas de memória RAM, alinhamento estrito de setores em disco (ISO9660 LBA), remapeamento de tabelas de ponteiros em binários executáveis MIPS e rasterização de fontes nativas em VRAM —, integrando um pipeline moderno de engenharia de software com orquestração agêntica de IA e governança estrita de dados.
+Para jogar, escolha o [patch .xdelta de 1,39 MiB](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/releases/download/v0.9.1-beta/ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta) ou o aplicador para Windows. Ambos usam a ISO Undub com vozes japonesas e preservam os vídeos. O [guia](RELEASE.md) traz os hashes, o passo a passo para Android e instruções para o Delta Patcher.
+
+Este repositório reúne as ferramentas de extração, tradução, revisão e reconstrução de *Ar tonelico: Melody of Elemia* para PlayStation 2.
 
 ---
 
-## 1. Resumo da Tradução & Versão Beta (`v0.9.0-beta`)
+## 1. Resumo da Tradução & Versão Beta (`v0.9.1-beta`)
 
 - **Jogo Base:** *Ar tonelico: Melody of Elemia*
 - **Edição:** *Undub* (Áudio original japonês preservado; executável `SLUS-21445`)
-- **Versão Atual:** **`v0.9.0-beta`** — *Beta pública com foco nos textos e diálogos*
+- **Versão Atual:** **`v0.9.1-beta`** — *Beta pública com foco nos textos e diálogos*
 - **Plataforma:** PlayStation 2 (PCSX2 e console real via OPL)
-- **Escopo da Beta (`v0.9.0-beta`):**
-  - **Cobertura Textual (`32.641` entradas traduzidas de `32.853` totais):** diálogos de enredo, mundos mentais (*Cosmospheres* de Misha, Aurica e Shurelia), Guardiões, *Talk Topics*, missões secundárias, descrições de alquimia (*Grathmeld*), itens, habilidades e menus (`212` identificadores técnicos são mantidos no original por segurança).
+- **Escopo da Beta (`v0.9.1-beta`):**
+  - **Cobertura Textual (`32.641` entradas traduzidas de `32.853` totais):** diálogos de enredo, mundos mentais (*Cosmospheres* de Misha, Aurica e Shurelia), Guardiões, *Talk Topics*, missões secundárias, descrições de alquimia (*Grathmeld*), itens, habilidades e menus (`212` registros bloqueados são mantidos no original por segurança).
   - **Curadoria Baseada no Script Japonês:** Confronto pela Tríade de Idiomas (JP original / EN NISA / PT-BR) para resgatar nuances, termos técnicos, humor e subtexto perdidos na adaptação norte-americana.
   - **Engine Gráfica de Acentos & Expansão de Memória:** Tipografia nativa compatível com caracteres portugueses (`á`, `à`, `â`, `ã`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`, `ü`, `ç`) renderizada em VRAM (TM2), aliada à realocação de *Text Arena* no executável MIPS (`SLUS_214.45`).
   - **Limitações Conhecidas desta Beta:**
@@ -43,7 +45,7 @@ flowchart TD
     end
 
     subgraph S2["2. Engenharia de Dados & Armazenamento"]
-        EVD_RAW -->|Binary Decoder / Shift-JIS| SQLite[("Repositório SQLite Unificado<br/>• 32.641 Linhas<br/>• Tríade de Idiomas (JP/EN/PT)<br/>• Hashes Criptográficos SHA-256")]
+        EVD_RAW -->|Binary Decoder / Shift-JIS| SQLite[("Repositório SQLite Unificado<br/>• 32.853 Registros<br/>• Tríade de Idiomas (JP/EN/PT)<br/>• Hashes Criptográficos SHA-256")]
         GLOSS["Glossário Mestre Normalizado"] --> SQLite
     end
 
@@ -75,7 +77,7 @@ flowchart TD
   - O executável ELF do jogo (`SLUS_214.45`) possuía tabelas estáticas de ponteiros e limites rígidos de alocação de memória no buffer original da PlayStation 2.
   - Implementação de injeção em Assembly MIPS ([`artonelico_tool/text_arena.py`](artonelico_tool/text_arena.py) e [`artonelico_tool/mips_text_reference.py`](artonelico_tool/mips_text_reference.py)) que redireciona referências em tempo de execução para uma área dinâmica de heap (*Text Arena Expansion*), eliminando restrições de tamanho de caracteres e prevenindo estouro de pilha (*stack overflow*).
 - **Pipeline de Compilação Automatizada (Continuous Build):**
-  - Script autônomo ([`tools/build_release_iso_curada.py`](tools/build_release_iso_curada.py)) que gera a imagem ISO traduzida completa em menos de 60 segundos, executando pré-auditoria de integridade, cálculo de SHA-256 de todas as entradas, injeção dos assets e validação contra fallbacks de capacidade.
+  - Script autônomo ([`tools/build_release_iso_curada.py`](tools/build_release_iso_curada.py)) que gera a imagem ISO traduzida completa, executando pré-auditoria de integridade, cálculo de SHA-256 de todas as entradas, injeção dos assets e validação contra fallbacks de capacidade.
 - **Suite de Testes de Regressão Automatizados:**
   - Testes unitários contínuos em [`tests/`](tests/) validando sintaxe de formato, codificação de caracteres acentuados, renderização de fontes e integridade de estruturas binárias.
 
@@ -122,9 +124,10 @@ flowchart TD
 ArTonelico_PTBR_Git/
 ├── .gitignore                      # Exclui ISOs, vídeos (.sfd/videos_ptbr), backups e temporários
 ├── README.md                       # Documentação técnica de arquitetura e pipeline
-├── RELEASE.md                      # Manual do jogador e notas da versão v0.9.0-beta
-├── aplicador.py                    # Código-fonte da interface Windows do Aplicador (v0.9.0-beta)
+├── RELEASE.md                      # Manual do jogador e notas da versão v0.9.1-beta
+├── aplicador.py                    # Código-fonte da interface Windows do Aplicador (v0.9.1-beta)
 ├── Aplicador_ArTonelico_PTBR.spec  # Configuração PyInstaller do Aplicador autônomo
+├── Studio_portable.spec            # Studio distribuído com dependências em _internal
 ├── main.py                         # Ponto de entrada do aplicativo Studio
 ├── ArTonelico_PTBR_Studio.spec     # Configuração PyInstaller para geração do Studio Windows
 │
@@ -139,6 +142,7 @@ ArTonelico_PTBR_Git/
 │   └── project.py                  # Camada de abstração e persistência SQLite
 │
 ├── tools/                          # Utilitários de automação, dados e compilação
+│   ├── build_undub_xdelta.py      # Geração e verificação do patch VCDIFF
 │   ├── build_release_iso_curada.py # Script de compilação da ISO traduzida
 │   ├── curadoria_apply.py          # Mecanismo de aplicação automatizada de lotes revisados
 │   ├── curadoria_validate.py       # Validador de conformidade determinística e integridade
@@ -156,8 +160,8 @@ ArTonelico_PTBR_Git/
 │   └── ...
 │
 ├── release/                        # Artefatos consolidados da versão Beta
-│   ├── Aplicador_ArTonelico_PTBR.exe # Aplicativo Windows (1-clique, v0.9.0-beta) para aplicar na ISO
-│   ├── ArTonelico_PTBR_adaptado_108_20260926.atproj  # Banco SQLite mestre curado (~22 MB)
+│   ├── Aplicador_ArTonelico_PTBR.exe # Aplicativo Windows (1-clique, v0.9.1-beta) para aplicar na ISO
+│   ├── ArTonelico_PTBR_adaptado_108_20260926.atproj  # Banco SQLite mestre (~22 MB)
 │   ├── glossario_franquia/         # Base terminológica consolidada
 │   └── iso/                        # Relatórios estruturais e metadados de compilação
 │
@@ -167,44 +171,41 @@ ArTonelico_PTBR_Git/
 
 ---
 
-## 5. Como Executar e Compilar
+## 5. Compilação e testes
 
-### Opção 1: Aplicador Executável Windows (Recomendado para Jogadores — `v0.9.0-beta`)
-O release inclui um executável autônomo com interface gráfica amigável e banco curado embutido:
-```text
-release/Aplicador_ArTonelico_PTBR.exe
+Para jogar, siga o [guia de instalação](RELEASE.md). Para desenvolver, use Python 3.11 ou superior com Pillow. Testamos com Python 3.12.10 no Windows.
+
+```powershell
+python -m pip install Pillow PyInstaller
+python -B -m unittest discover -s tests
+python -m PyInstaller Studio_portable.spec
+python -m PyInstaller Aplicador_ArTonelico_PTBR.spec
 ```
-Basta executar o aplicativo, selecionar a imagem ISO original de *Ar tonelico (Undub)* e clicar em **"APLICAR TRADUÇÃO NA ISO"**. O software gera a imagem `ArTonelico_PTBR_v0.9.0-beta.iso` aplicando todos os textos curados, fontes acentuadas e realocações de memória sem exigir Python instalado. *(Nota: esta versão Beta foca nos textos; vídeos SFD legendados não são embutidos no aplicador.)*
 
-### Opção 2: Compilação via Pipeline Python (Para Engenheiros e Desenvolvedores)
-- **Pré-requisitos:** Python 3.10+ e Pillow:
-  ```bash
-  pip install pillow
-  ```
-- **Execução dos Testes Automatizados:**
-  ```powershell
-  python -B -m unittest discover -s tests
-  ```
-  *(Em um clone limpo sem os arquivos binários extraídos da ISO em `work/`, testes que exigem assets proprietários do jogo são ignorados automaticamente enquanto toda a suíte unitária do motor executa normalmente.)*
-- **Compilando a Imagem ISO Traduzida:**
-  ```powershell
-  python tools/relink_project_iso.py "release/ArTonelico_PTBR_adaptado_108_20260926.atproj" "C:\Caminho\Para\Ar tonelico - Melody of Elemia (Undub).iso"
-  python tools/build_release_iso_curada.py
-  ```
-O compilador executa a verificação completa das `32.641` entradas traduzidas, recalcula os offsets binários, expande a Text Arena e gera a imagem traduzida na pasta `ISOs/`.
+Os testes que dependem de arquivos extraídos da ISO podem ser ignorados pelo unittest em um clone limpo. Ao distribuir o Studio, compacte a pasta inteira em `dist`, incluindo `_internal`.
 
-Para instruções detalhadas de configuração no PCSX2, compatibilidade com consoles reais e guia da versão Beta, consulte o arquivo [`RELEASE.md`](RELEASE.md).
+### Reproduzir o patch
 
----
+Trabalhe em uma cópia do projeto. O primeiro comando altera o caminho no catálogo da cópia. O segundo recria a imagem de saída na pasta `ISOs` do clone e substitui uma saída anterior com o mesmo nome. Mantenha a pasta `release/videos_ptbr` ausente para reproduzir a edição pública.
 
-## 6. Métricas & Resultados Consolidados (`v0.9.0-beta`)
+```powershell
+python tools/relink_project_iso.py "release/ArTonelico_PTBR_adaptado_108_20260926.atproj" "C:\Jogos\AT1.iso"
+python tools/build_release_iso_curada.py
+python tools/build_undub_xdelta.py "C:\Jogos\AT1.iso" "ISOs/ArTonelico_PTBR_completo_curado_20261101.iso" "ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta"
+```
 
-| Métrica | Valor Verificado |
-| :--- | :--- |
-| **Versão do Release** | `v0.9.0-beta` (Foco nos Textos) |
-| **Registros no Catálogo / Linhas Traduzidas** | `32.853` totais / `32.641` traduzidas (`212` técnicos protegidos) |
-| **Blocos Narrativos e de Sistema Curados** | `134` (90 eventos + 44 sistema) |
-| **Área Mental Auditada (Cosmospheres + Guardiões)** | `7.085` falas (`0` erros críticos) |
-| **Fallbacks por Estouro de Capacidade** | `0` (Zero perda textual) |
-| **Suporte a Acentuação Gráfica em VRAM** | `100%` funcional em diálogos e menus |
-| **Tempo de Compilação Automatizada da ISO** | `< 60 segundos` |
+O gerador usa [xdelta3 3.2.2](https://github.com/jmacd/xdelta/releases/tag/v3.2.2) no PATH ou pelo argumento `--xdelta`. Verifica os dois hashes da versão, usa janelas de 4 MiB e referencia as posições originais de `RPK.BIN` e `SLUS_214.45`. O arquivo VCDIFF mantém os checksums Adler-32 sem compressão secundária. O gerador só salva o patch depois que a decodificação reproduz o SHA-256 esperado.
+
+## 6. Resultado da v0.9.1-beta
+
+| Verificação | Resultado |
+|---|---:|
+| Registros do catálogo | 32.853 |
+| Textos conferidos na ISO | 32.641 |
+| Revisados / automáticos | 31.821 / 820 |
+| Entradas bloqueadas preservadas | 212 |
+| Eventos modificados | 887 |
+| Traduções descartadas por falta de espaço | 0 |
+| Textos realocados com validação em jogo pendente | 4 |
+
+O [relatório de compilação](release/iso/ArTonelico_PTBR_v0.9.1-beta.build.json) registra a saída da versão pública. A verificação em jogo continua aberta, inclusive para acentos, quebras e progressão.

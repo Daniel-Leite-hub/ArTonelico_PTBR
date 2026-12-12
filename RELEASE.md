@@ -1,100 +1,72 @@
-# Ar tonelico: Melody of Elemia (Undub) — Tradução PT-BR (`v0.9.0-beta`)
+# Ar tonelico: Melody of Elemia • PT-BR v0.9.1-beta
 
-> **Versão da Tradução:** `v0.9.0-beta` *(Beta Pública — Foco nos Textos)*  
-> **Status:** `32.641` linhas traduzidas e curadas | Zero fallbacks de capacidade | Em fase de testes in-game  
-> **Aplicador Executável Incluso:** `release/Aplicador_ArTonelico_PTBR.exe` (1-Click Patcher Windows)
+Agora é possível aplicar a tradução de **AT1 Undub** pelo celular. Obrigado a [KunioUrameshi pela sugestão na issue #1](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/issues/1).
 
----
+[Baixar o patch .xdelta (1,39 MiB)](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/releases/download/v0.9.1-beta/ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta) · [Todos os arquivos da versão](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/releases/tag/v0.9.1-beta)
 
-## 1. Sobre Esta Versão Beta (`v0.9.0-beta`)
+## Qual arquivo baixar?
 
-- **Jogo:** *Ar tonelico: Melody of Elemia*
-- **Plataforma:** PlayStation 2 (PS2)
-- **Versão-Alvo:** *Undub* (Áudio original japonês com código de produto `SLUS_214.45`)
-- **Compatibilidade:** Emuladores PCSX2 (v1.6+, v2.0+) e console PlayStation 2 real (via Open PS2 Loader / OPL por HDD interno, rede SMB ou USB).
+| Uso | Arquivo |
+|---|---|
+| Celular, Linux, macOS ou Windows | `ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta` |
+| Windows, com aplicação em um clique | `Aplicador_ArTonelico_PTBR.exe` |
+| Edição e revisão no Windows | `ArTonelico_PTBR_Studio_v0.9.1-beta.zip` |
 
-### O que está incluído nesta Beta
-- **Cobertura Textual (`32.641` entradas traduzidas de `32.853` totais):**
-  - **História Principal & Rotas:** Eventos de enredo de todas as fases, ramificações e finais (rotas de Aurica, Misha e Shurelia).
-  - **Cosmospheres & Guardiões:** Todos os 9 níveis de mergulho mental (*Dive*) de cada Reyvateil, Guardiões e *Dive Shops*, auditados contra estouros de linha e anomalias de quebra (`7.085` falas auditadas sem erros críticos).
-  - **Sistema e Interface:** Menus de batalha, status, receitas de alquimia (*Grathmeld*), itens, equipamentos, acessórios e *Song Magic* (`212` identificadores técnicos são mantidos no original por segurança).
-  - **Acampamento & NPCs:** *Talk Topics*, diálogos com moradores e eventos secundários.
-- **Curadoria Filológica Tríplice (JP Original vs. EN NISA vs. PT-BR):**
-  - Revisão confrontada diretamente com o roteiro original em japonês, resgatando nuances, humor e termos perdidos na localização da NISA.
-- **Engine de Fontes e Expansão de Memória:**
-  - Acentuação nativa do português (`á`, `à`, `â`, `ã`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`, `ü`, `ç`) injetada em VRAM (`FO_HGGBP.tm2` e bitmap de menus).
-  - Realocação segura de *Text Arena* no executável `SLUS_214.45`.
+**Escolha apenas um método de aplicação.** Se a sua ISO em português já tem o SHA-256 de saída indicado abaixo, você já possui a mesma tradução. A novidade é a distribuição. Os vídeos e as vozes continuam como na edição Undub.
 
-### Limitações conhecidas da fase Beta
-- **Foco nos textos:** Esta versão `v0.9.0-beta` não inclui pacotes de vídeos `.sfd` legendados (`videos_ptbr`). Cutscenes pré-renderizadas permanecem com o vídeo da ISO base.
-- **Testes em andamento:** Como se trata de uma versão Beta pública abrangendo mais de 32 mil linhas, algumas cenas ainda passam por verificação completa em gameplay real.
+## Antes de começar
 
----
+Use sua própria ISO **Undub americana, com vozes japonesas**, identificada pelo executável `SLUS_214.45`. Guarde o arquivo original. Reserve pelo menos 4 GB livres para a saída, além da ISO que já está no aparelho. Alguns aplicativos precisam de espaço extra para cópias temporárias.
 
-## 2. Verificação da ISO Original
+| Arquivo | Bytes | SHA-256 |
+|---|---:|---|
+| ISO Undub de entrada | 3.110.580.224 | `9445fa79b209666eb4f64dbbdc018056c29238f35e021f30757b28249bb2a43f` |
+| Patch .xdelta | 1.452.903 | `d18659f2b1515b94d0dbea434e7ea4849bedfe990b1125164047a4bed2ef5007` |
+| ISO PT-BR de saída | 3.324.880.896 | `fe182a24afac6beabb0ecb7776ebefb45c327e4b2b48f5c8a435bcab62a88923` |
 
-Para garantir compatibilidade com o patcher, utilize a ISO americana **Undub** correspondente:
+Uma ISO já modificada, a edição japonesa e a edição americana com dublagem inglesa não servem como base. Extraia a ISO se estiver em ZIP ou 7z. Se o aplicativo indicar erro de checksum, mantenha a verificação ligada e confira a origem e o patch. No PowerShell, use `Get-FileHash -LiteralPath ".\AT1.iso" -Algorithm SHA256`, ajustando o nome do arquivo.
 
-| Atributo | ISO Original (Undub) | Saída Gerada (`v0.9.0-beta`) |
-| :--- | :--- | :--- |
-| **Nome Padrão** | `Ar tonelico - Melody of Elemia (Undub).iso` | `ArTonelico_PTBR_v0.9.0-beta.iso` |
-| **ID do Executável** | `SLUS_214.45` | `SLUS_214.45` (com Text Arena expandida) |
-| **Tamanho em Bytes** | `3.110.580.224 bytes` | `3.324.903.424 bytes` |
-| **SHA-256 (ISO Beta)** | — | `fe182a24afac6beabb0ecb7776ebefb45c327e4b2b48f5c8a435bcab62a88923` |
-| **Linhas Traduzidas** | — | `32.641` linhas verificadas (`212` originais protegidas) |
-| **Fallbacks de Espaço** | — | `0` (zero truncamentos) |
+## Pelo celular
 
-> **Checksums dos artefatos de release:**  
-> - `release/Aplicador_ArTonelico_PTBR.exe`: `4ced6714e7b87711fccbabeb977dd58dc0b22d927717d1fad91efb4b0613366f`  
-> - `release/ArTonelico_PTBR_adaptado_108_20260926.atproj`: `8db10ef86b53a6fba2eb068b9eec95d31e04e3a9b059077ae6d137e166da444d`
+Em um aplicativo compatível com **xdelta3/VCDIFF e arquivos maiores que 3 GB**, selecione a ISO no campo de arquivo original, o `.xdelta` no campo de patch e um novo arquivo `.iso` como destino. Confira o SHA-256 do resultado antes de transferir o jogo para o PS2.
 
----
+### Android com Termux
 
-## 3. Como Aplicar a Tradução na ISO
+O [Termux oferece o pacote xdelta3](https://github.com/termux/termux-packages/tree/master/packages/xdelta3). Salve o patch e a ISO na pasta **Download** do armazenamento interno. Para usar os comandos abaixo, dê à ISO de entrada o nome `AT1.iso`. Conceda acesso ao armazenamento quando solicitado.
 
-### Método 1: Aplicador Executável Windows (Recomendado para Jogadores)
+```sh
+pkg update
+pkg install xdelta3
+termux-setup-storage
+cd ~/storage/downloads
+sha256sum AT1.iso ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta
+```
 
-O repositório acompanha o aplicador autônomo com o banco `v0.9.0-beta` já embutido:  
-**`release/Aplicador_ArTonelico_PTBR.exe`**
+Confira os dois valores na tabela. Se coincidirem, aplique a tradução e verifique a saída.
 
-1. Execute `release/Aplicador_ArTonelico_PTBR.exe` dando duplo clique no Windows.
-2. Em **1. Imagem ISO Original do Jogo (Undub)**, clique em **Selecionar ISO...** e escolha a sua ISO original (*Undub*). Se estiver na mesma pasta ou pasta pai, o programa a localiza automaticamente.
-3. Em **2. Onde salvar a ISO Traduzida**, ajuste o destino caso deseje (padrão: `ArTonelico_PTBR_v0.9.0-beta.iso`).
-4. Clique em **APLICAR TRADUÇÃO NA ISO** e aguarde a conclusão (geralmente menos de 60 segundos).
+```sh
+xdelta3 -d -s AT1.iso ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta AT1_PTBR.iso
+sha256sum AT1_PTBR.iso
+```
 
-*Não é necessário instalar Python nem dependências externas para este método.*
+## Pelo computador
 
----
+**Delta Patcher** — Baixe o [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) para o seu sistema. Trabalhe sobre uma cópia da ISO, pois o programa pode substituir o arquivo selecionado.
 
-### Método 2: Via Terminal / Script Python (Para Desenvolvedores)
+1. No modo de aplicação, escolha a cópia da ISO Undub em **Original file**.
+2. Em **XDelta patch**, escolha o arquivo `.xdelta`. Deixe a verificação de integridade ativa.
+3. Clique em **Apply patch** e confira o SHA-256 da ISO resultante.
 
-1. **Pré-requisitos:** Python 3.10+ e Pillow:
-   ```bash
-   pip install pillow
-   ```
-2. **Redirecione o caminho da sua ISO original:**
-   ```powershell
-   python tools/relink_project_iso.py "release/ArTonelico_PTBR_adaptado_108_20260926.atproj" "C:\Caminho\Para\Ar tonelico - Melody of Elemia (Undub).iso"
-   ```
-3. **Execute o compilador:**
-   ```powershell
-   python tools/build_release_iso_curada.py
-   ```
-4. A ISO traduzida será gerada na pasta `ISOs/`.
+**Aplicador do projeto para Windows** — Execute `Aplicador_ArTonelico_PTBR.exe`, selecione a ISO original, escolha um nome de saída livre e clique em **Aplicar tradução na ISO**. O programa já inclui a tradução e dispensa Python.
 
----
+## Studio portátil
 
-## 4. Como Reportar Bugs desta Beta
+Para editar textos, extraia **todo o ZIP** e abra `ArTonelico_PTBR_Studio.exe` com a pasta `_internal` ao lado. Use **Abrir projeto** com uma cópia do [catálogo da versão](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/blob/v0.9.1-beta/release/ArTonelico_PTBR_adaptado_108_20260926.atproj) ou crie um projeto a partir da sua ISO. O Studio é opcional para quem só quer jogar.
 
-Se encontrar qualquer erro durante o jogo (falas trocadas, texto encostando na borda, glifo estranho, quebra de linha ou travamento), abra uma **Issue** no GitHub informando:
-- **Captura de tela (screenshot)** ou transcrição exata da fala exibida;
-- **Local / cena / nível da Cosmosfera** em que ocorreu;
-- Se está jogando no **PCSX2** (versão e renderizador) ou **PS2 real (OPL)**.
+## O que foi verificado
 
----
+- A aplicação pelo xdelta3 3.2.2 e pelo [decodificador do Delta Patcher 3.1.6](https://github.com/marco-calautti/xdelta/tree/ab959ecd9a471a0dec5babc3de9d1e27ca25ffa8), compilado para o teste, reproduziu o SHA-256 da ISO reconstruída pelo projeto.
+- O compilador conferiu 32.641 textos, sendo 31.821 revisados e 820 automáticos. Preservou 212 entradas bloqueadas no idioma original. Nenhuma tradução foi descartada por falta de espaço.
+- A verificação foi feita no Windows. A interface do Delta Patcher, o fluxo no Android e a execução no PCSX2 e no PS2 via OPL ainda precisam de testes desta versão. Quatro textos realocados no executável precisam de conferência em jogo.
 
-## 5. Dicas de Execução no PCSX2
-
-- **Renderizador de Vídeo:** Vulkan ou Direct3D 11/12 para renderização nítida dos glifos acentuados e da interface.
-- **Desentrelaçamento:** Bob TFF ou Blend (o jogo opera em 60i).
-- **Proporção de Tela:** O jogo foi projetado nativamente para 4:3 (ou utilize patches widescreen oficiais do PCSX2 se desejar 16:9).
+Para testar, inicie a ISO traduzida do zero antes de carregar o seu progresso. Se encontrar um problema, [abra uma issue](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/issues/new) com a versão, a ferramenta usada, a cena e uma captura ou transcrição. No PS2, informe a versão do OPL e a forma de carregamento. Evite anexar o jogo.
