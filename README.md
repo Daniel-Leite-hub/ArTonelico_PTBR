@@ -127,7 +127,7 @@ ArTonelico_PTBR_Git/
 ├── RELEASE.md                      # Manual do jogador e notas da versão v0.9.1-beta
 ├── aplicador.py                    # Código-fonte da interface Windows do Aplicador (v0.9.1-beta)
 ├── Aplicador_ArTonelico_PTBR.spec  # Configuração PyInstaller do Aplicador autônomo
-├── Studio_portable.spec            # Studio distribuído com dependências em _internal
+├── Studio_portable.spec            # Build local do Studio com dependências em _internal
 ├── main.py                         # Ponto de entrada do aplicativo Studio
 ├── ArTonelico_PTBR_Studio.spec     # Configuração PyInstaller para geração do Studio Windows
 │
@@ -182,7 +182,7 @@ python -m PyInstaller Studio_portable.spec
 python -m PyInstaller Aplicador_ArTonelico_PTBR.spec
 ```
 
-Os testes que dependem de arquivos extraídos da ISO podem ser ignorados pelo unittest em um clone limpo. Ao distribuir o Studio, compacte a pasta inteira em `dist`, incluindo `_internal`.
+Os testes que dependem de arquivos extraídos da ISO podem ser ignorados pelo unittest em um clone limpo. Para executar o Studio localmente, mantenha a pasta `_internal` ao lado do executável em `dist/ArTonelico_PTBR_Studio/`.
 
 ### Reproduzir o patch
 

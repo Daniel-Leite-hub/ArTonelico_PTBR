@@ -10,7 +10,6 @@ Agora é possível aplicar a tradução de **AT1 Undub** pelo celular. Obrigado 
 |---|---|
 | Celular, Linux, macOS ou Windows | `ArTonelico_PTBR_Undub_v0.9.1-beta.xdelta` |
 | Windows, com aplicação em um clique | `Aplicador_ArTonelico_PTBR.exe` |
-| Edição e revisão no Windows | `ArTonelico_PTBR_Studio_v0.9.1-beta.zip` |
 
 **Escolha apenas um método de aplicação.** Se a sua ISO em português já tem o SHA-256 de saída indicado abaixo, você já possui a mesma tradução. A novidade é a distribuição. Os vídeos e as vozes continuam como na edição Undub.
 
@@ -58,10 +57,6 @@ sha256sum AT1_PTBR.iso
 3. Clique em **Apply patch** e confira o SHA-256 da ISO resultante.
 
 **Aplicador do projeto para Windows** — Execute `Aplicador_ArTonelico_PTBR.exe`, selecione a ISO original, escolha um nome de saída livre e clique em **Aplicar tradução na ISO**. O programa já inclui a tradução e dispensa Python.
-
-## Studio portátil
-
-Para editar textos, extraia **todo o ZIP** e abra `ArTonelico_PTBR_Studio.exe` com a pasta `_internal` ao lado. Use **Abrir projeto** com uma cópia do [catálogo da versão](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/blob/v0.9.1-beta/release/ArTonelico_PTBR_adaptado_108_20260926.atproj) ou crie um projeto a partir da sua ISO. O Studio é opcional para quem só quer jogar.
 
 ## O que foi verificado
 

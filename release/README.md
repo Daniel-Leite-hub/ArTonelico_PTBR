@@ -2,7 +2,7 @@
 
 [Guia de instalação](../RELEASE.md) · [Downloads da versão](https://github.com/Daniel-Leite-hub/ArTonelico_PTBR/releases/tag/v0.9.1-beta)
 
-Para jogar, use o patch .xdelta disponível nos downloads ou o aplicador desta pasta. O aplicador Windows dá preferência ao catálogo embutido. O Studio portátil para edição fica no ZIP da versão.
+Para jogar, use o patch .xdelta disponível nos downloads ou o aplicador desta pasta. O aplicador Windows dá preferência ao catálogo embutido.
 
 O arquivo `ArTonelico_PTBR_adaptado_108_20260926.atproj` é o catálogo de trabalho. Faça uma cópia antes de editar. Os glossários ficam nesta pasta e em `glossario_franquia/`. Os relatórios da versão estão em `iso/`.
 
